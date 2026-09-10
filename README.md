@@ -5,8 +5,8 @@ Self-Supervised Transformers** (ICML 2026).
 
 [Paper](https://arxiv.org/abs/2602.07429)
 
-> **Release status:** The Brep2Shape pretraining dataset and pretrained checkpoint will be
-> released soon. Download links and usage instructions will be added here when they are available.
+> **Release status:** The pretrained model is now available on
+> [Google Drive](https://drive.google.com/drive/folders/1ACt3WZESkKM-UnAyFbN9PoOciDaUXuq4?usp=drive_link).
 
 Brep2Shape learns representations of boundary-representation (B-rep) CAD models by predicting
 dense spatial points from parametric Bezier control points. Its Dual Transformer processes face
@@ -36,7 +36,7 @@ conda activate brep2shape
 ## Data Interface
 
 Pass a dataset root through `--dataset_dir`. Paths inside a split file may be absolute or relative
-to that root. 
+to that root.
 
 ### Self-supervised pretraining
 
@@ -78,13 +78,13 @@ must provide one class ID per B-rep face.
 
 The geometry fields have the following roles:
 
-| Field | Description |
-| --- | --- |
-| `face` | Bezier-triangle face primitives and sampled face targets |
-| `topo` | Bezier-curve edge primitives and face/edge incidence data |
-| `graph` | DGL face adjacency graph |
-| `line_graph` | DGL edge adjacency graph |
-| `label` | Downstream solid-level or face-level annotation |
+| Field          | Description                                               |
+| -------------- | --------------------------------------------------------- |
+| `face`       | Bezier-triangle face primitives and sampled face targets  |
+| `topo`       | Bezier-curve edge primitives and face/edge incidence data |
+| `graph`      | DGL face adjacency graph                                  |
+| `line_graph` | DGL edge adjacency graph                                  |
+| `label`      | Downstream solid-level or face-level annotation           |
 
 ## Model API
 
@@ -99,6 +99,13 @@ model = DualClassification(config)
 
 `models` also exports `DualSegmentation`, `UVPointPrediction`, and the face, edge, and graph
 encoders.
+
+## Pretrained Model
+
+Download the pretrained checkpoint from
+[Google Drive](https://drive.google.com/drive/folders/1ACt3WZESkKM-UnAyFbN9PoOciDaUXuq4?usp=drive_link).
+To initialize a downstream model with the pretrained encoders, pass the local checkpoint path
+through `--pretrain_checkpoint`, as shown in the [Training](#training) section below.
 
 ## Training
 
@@ -186,10 +193,7 @@ state-of-the-art accuracy and faster downstream convergence. It also studies pre
 sampling density, topology attention, edge-level supervision, and cross-dataset transfer. See the
 paper for the complete experimental setup, numerical results, and ablations.
 
-The pretraining dataset and pretrained checkpoint are not included in the current repository
-snapshot and will be released soon. The original data preprocessing pipeline is not part of the
-planned release. Until the data and checkpoint are available, the published results should be
-treated as paper results rather than as metrics reproduced automatically by this repository.
+The pretrained checkpoint is available in the [Pretrained Model](#pretrained-model) section.
 
 ## Citation
 
